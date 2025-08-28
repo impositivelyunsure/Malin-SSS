@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Malin SSS", "Malin SSS.csproj", "{69467429-2EBA-428C-82AA-8EB76F924040}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{69467429-2EBA-428C-82AA-8EB76F924040}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69467429-2EBA-428C-82AA-8EB76F924040}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69467429-2EBA-428C-82AA-8EB76F924040}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69467429-2EBA-428C-82AA-8EB76F924040}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ED444A68-5D3F-4574-9956-10DCC6AB4B00}
+	EndGlobalSection
+EndGlobal
