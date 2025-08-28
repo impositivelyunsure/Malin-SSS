@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -18,7 +20,6 @@ namespace Malin_SSS
         public MainWindow()
         {
             InitializeComponent();
-
         }
 
         private void btnLoadSensorData_Click(object sender, RoutedEventArgs e)
@@ -33,11 +34,18 @@ namespace Malin_SSS
         private void btnSearchSensorAIterative_Click(object sender, RoutedEventArgs e)
         {
             int index = processorObj.IterativeSearch(processorObj.sensorAdataLL, double.Parse(txtBoxSearchSensorA.Text));
+            lstBoxSensorA.SelectedItems.Clear();
+            SelectListBox(index, lstBoxSensorA);
+            txtBlockTicksSensorAIterative.Text = processorObj.InsertionSort(processorObj.sensorAdataLL).Ticks.ToString() + "ticks";
         }
+           
 
         private void btnSearchSensorARecursive_Click(object sender, RoutedEventArgs e)
         {
-
+            int index = processorObj.RecursiveSearch(processorObj.sensorAdataLL, double.Parse(txtBoxSearchSensorA.Text));
+            lstBoxSensorA.SelectedItems.Clear();
+            SelectListBox(index, lstBoxSensorA);
+            txtBlockTicksSensorARecursive.Text = processorObj.InsertionSort(processorObj.sensorAdataLL).Ticks.ToString() + "ticks";
         }
 
         private void btnSortSensorASelection_Click(object sender, RoutedEventArgs e)
@@ -54,12 +62,18 @@ namespace Malin_SSS
 
         private void btnSearchSensorBIterative_Click(object sender, RoutedEventArgs e)
         {
-
+            int index = processorObj.IterativeSearch(processorObj.sensorBdataLL, double.Parse(txtBoxSearchSensorB.Text));
+            lstBoxSensorB.SelectedItems.Clear();
+            SelectListBox(index, lstBoxSensorB);
+            txtBlockTicksSensorBIterative.Text = processorObj.InsertionSort(processorObj.sensorBdataLL).Ticks.ToString() + "ticks";
         }
 
         private void btnSearchSensorBRecursive_Click(object sender, RoutedEventArgs e)
         {
-
+            int index = processorObj.RecursiveSearch(processorObj.sensorBdataLL, double.Parse(txtBoxSearchSensorB.Text));
+            lstBoxSensorB.SelectedItems.Clear();
+            SelectListBox(index, lstBoxSensorB);
+            txtBlockTicksSensorBRecursive.Text = processorObj.InsertionSort(processorObj.sensorBdataLL).Ticks.ToString() + "ticks";
         }
 
         private void btnSortSensorBSelection_Click(object sender, RoutedEventArgs e)
@@ -129,15 +143,37 @@ namespace Malin_SSS
             txtBlockSensorAInsertion.Text = "";
             txtBlockSensorBSelection.Text = "";
             txtBlockSensorBInsertion.Text = "";
-            txtBoxTicksSensorAIterative.Text = "";
-            txtBoxTicksSensorBIterative.Text = "";
+            txtBlockTicksSensorAIterative.Text = "";
+            txtBlockTicksSensorBIterative.Text = "";
             txtBoxSearchSensorA.Text = "";
             txtBoxSearchSensorB.Text = "";
         }
 
-        public void txtBoxSearchSensorA_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        // Method to select the index on the list box, and the 2 indexes above and below.
+        public void SelectListBox(int index, ListBox listBox)
         {
-            e.Handled = !e.Text.All(char.IsDigit);
+            if (index >= 0 && index < listBox.Items.Count)
+            {
+                listBox.SelectedItems.Add(listBox.Items[index + 1]);
+                listBox.SelectedItems.Add(listBox.Items[index + 2]);
+                listBox.SelectedItems.Add(listBox.Items[index]);
+                listBox.SelectedItems.Add(listBox.Items[index - 1]);
+                listBox.SelectedItems.Add(listBox.Items[index - 2]);
+            }
+        }
+
+        // Basic regex checker for sensor A text box input
+        private void txtBoxSearchSensorA_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            Regex allowedChars = new Regex(@"^[0-9+\-\.]+$"); // allows digits, +, -, .
+            e.Handled = !allowedChars.IsMatch(e.Text);
+        }
+
+        // Basic regex checker for sensor B text box input
+        private void txtBoxSearchSensorB_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            Regex allowedChars = new Regex(@"^[0-9+\-\.]+$"); // allows digits, +, -, .
+            e.Handled = !allowedChars.IsMatch(e.Text);
         }
     }
 }

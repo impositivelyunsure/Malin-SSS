@@ -14,6 +14,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SatelliteProcessorLib\SatelliteProcessorLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="Galileo6">
       <HintPath>..\..\Galileo6.dll\Galileo6.dll</HintPath>
     </Reference>

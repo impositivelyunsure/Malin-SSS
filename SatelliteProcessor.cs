@@ -13,6 +13,9 @@ namespace Malin_SSS
         public LinkedList<double> sensorAdataLL = new LinkedList<double>();
         public LinkedList<double> sensorBdataLL = new LinkedList<double>();
 
+
+
+
         // Method for performing insertion sort
         // Returns the time it took to perform the sort
         public TimeSpan InsertionSort(LinkedList<double> list)
@@ -81,16 +84,8 @@ namespace Malin_SSS
             return stopwatch.Elapsed;
         }
 
-        // return the 2 above, and below
-        //public int RecursiveSearch(LinkedList<double> list, int value)
-        //{
-            
-        //}
-
-       
-
-
-        public int IterativeSearch(LinkedList<double> list, double  value)
+         //return the 2 above, and below
+        public int RecursiveSearch(LinkedList<double> list, double value)
         {
             int low = 0, high = list.Count - 1;
 
@@ -126,6 +121,28 @@ namespace Malin_SSS
                 }
             }
             return -1;
+        }
+
+
+
+
+        public int IterativeSearch(LinkedList<double> list, double  value)
+        {
+            int index = 0;
+            var current = list.First;
+
+            while (current != null)
+            {
+                if (current.Value == value)
+                {
+                    return index; 
+                }
+
+                current = current.Next;
+                index++;
+            }
+
+            return -1; 
         }
 
         public void LoadData(double mu, double sigma)
